@@ -1,9 +1,17 @@
+# sticky_headers_ce
 
-[![Flutter Community: sticky_headers](https://fluttercommunity.dev/_github/header/sticky_headers)](https://github.com/fluttercommunity/community)
+[![pub package](https://img.shields.io/pub/v/sticky_headers_ce.svg)](https://pub.dev/packages/sticky_headers_ce)
 
-# Flutter Sticky Headers
+A maintained fork of [sticky_headers](https://pub.dev/packages/sticky_headers) by Simon Lightfoot (Flutter Community). The last sticky_headers release is from May 2022. Same API.
 
-[![pub package](https://img.shields.io/pub/v/sticky_headers.svg)](https://pub.dartlang.org/packages/sticky_headers)
+**Switching from sticky_headers:** change the dependency to `sticky_headers_ce: ^0.4.0` and imports to `package:sticky_headers_ce/sticky_headers.dart`. Nothing else changes.
+
+**What's fixed in this fork**
+- Headers no longer jump or end up in the wrong place after `jumpTo`, `animateTo` or a big fling (the position is now worked out when painting, after the list has placed its items)
+- No 1-pixel gap above a stuck header at fractional scroll offsets
+- A header taller than its content is laid out correctly with `overlapHeaders: true`
+- An empty header no longer reports `NaN` to `StickyHeaderBuilder` / `callback`
+- No `window` singleton (works with multiple views and current Flutter); Dart 3
 
 Lets you place headers on scrollable content that will stick to the top of the container
 whilst the content is scrolled.
@@ -16,12 +24,12 @@ inside any scrollable content, such as:  `ListView`, `GridView`, `CustomScrollVi
 Depend on it:
 ```yaml
 dependencies:
-  sticky_headers: "^0.3.0"
+  sticky_headers_ce: ^0.4.0
 ```
 
 Import it:
 ```dart
-import 'package:sticky_headers/sticky_headers.dart';
+import 'package:sticky_headers_ce/sticky_headers.dart';
 ```
 
 Use it:
@@ -70,3 +78,18 @@ class Example extends StatelessWidget {
 If you encounter any problems feel free to open an issue. If you feel the library is
 missing a feature, please raise a ticket on Github and I'll look into it.
 Pull request are also welcome.
+
+
+## FAQ
+
+**Is sticky_headers still maintained?**
+The last sticky_headers release was 0.3.0+2 in May 2022 and open pull requests were never merged. `sticky_headers_ce` merges the fixes and keeps the same API.
+
+**My sticky header jumps or isn't at the top after scrolling to an offset. Why?**
+`sticky_headers` read its position during layout, before the list had moved the item, so after a jump the header could sit in the wrong spot. `sticky_headers_ce` places the header during paint, when the position is final.
+
+**Does it work with GridView or CustomScrollView?**
+Yes, anywhere a normal `ListView` item works: put the `StickyHeader` inside the scrollable.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/sticky_headers_ce/issues).

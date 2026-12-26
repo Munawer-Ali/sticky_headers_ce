@@ -1,4 +1,13 @@
 # Changelog
+## 0.4.0
+First release as `sticky_headers_ce`, a maintained fork of `sticky_headers` 0.3.0+2.
+  * Header position is computed during paint instead of layout, so headers no longer jump after `jumpTo`/`animateTo` (PR #72 by jaap aarts, fixes #67, #25).
+  * Header taller than its content is sized correctly (PR #76 by akbarpulatov, fixes #75).
+  * No 1-pixel gap above a stuck header at fractional scroll offsets (#83).
+  * Empty header no longer reports `NaN` stuck amount (#64).
+  * Use the view's device pixel ratio instead of `window`.
+  * Requires Dart 3 / Flutter 3.10.
+
 ## 0.3.0+2
   * Move flutter_lints to dev_dependencies.
 

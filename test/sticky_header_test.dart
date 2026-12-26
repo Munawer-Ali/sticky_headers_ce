@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sticky_headers/sticky_headers.dart';
+import 'package:sticky_headers_ce/sticky_headers.dart';
 
 Widget _list({
   required double height,

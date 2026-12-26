@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sticky_headers/sticky_headers.dart';
+import 'package:sticky_headers_ce/sticky_headers.dart';
 
 import './images.dart';
 
