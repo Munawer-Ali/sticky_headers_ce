@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 import 'dart:math' show min, max;
-import 'dart:ui' as ui show window;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
@@ -34,11 +33,13 @@ class RenderStickyHeader extends RenderBox
     required ScrollPosition scrollPosition,
     RenderStickyHeaderCallback? callback,
     bool overlapHeaders = false,
+    double devicePixelRatio = 1.0,
     RenderBox? header,
     RenderBox? content,
   })  : _scrollPosition = scrollPosition,
         _callback = callback,
-        _overlapHeaders = overlapHeaders {
+        _overlapHeaders = overlapHeaders,
+        _devicePixelRatio = devicePixelRatio {
     if (content != null) add(content);
     if (header != null) add(header);
   }
@@ -89,7 +90,17 @@ class RenderStickyHeader extends RenderBox
 
   RenderBox get _contentBox => firstChild!;
 
-  double get devicePixelRatio => ui.window.devicePixelRatio;
+  double _devicePixelRatio;
+
+  double get devicePixelRatio => _devicePixelRatio;
+
+  set devicePixelRatio(double newValue) {
+    if (_devicePixelRatio == newValue) {
+      return;
+    }
+    _devicePixelRatio = newValue;
+    markNeedsLayout();
+  }
 
   double roundToNearestPixel(double offset) {
     return (offset * devicePixelRatio).roundToDouble() / devicePixelRatio;
@@ -187,7 +198,7 @@ class RenderStickyHeader extends RenderBox
   @override
   void paint(PaintingContext context, Offset offset) {
     // determine by how much the header should be stuck to the top
-    final double stuckOffset = roundToNearestPixel(determineStuckOffset());
+    final double stuckOffset = determineStuckOffset();
 
     // place header over content relative to scroll offset
     final double maxOffset = size.height - headerHeight;
@@ -198,8 +209,9 @@ class RenderStickyHeader extends RenderBox
 
     // report to widget how much the header is stuck.
     if (_callback != null) {
-      final stuckAmount =
-          max(min(headerHeight, stuckOffset), -headerHeight) / headerHeight;
+      final stuckAmount = headerHeight > 0
+          ? max(min(headerHeight, stuckOffset), -headerHeight) / headerHeight
+          : stuckOffset.sign;
       _callback!(stuckAmount);
     }
 
