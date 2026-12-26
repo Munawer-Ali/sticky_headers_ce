@@ -7,7 +7,7 @@ void main() => runApp(const ExampleApp());
 
 @immutable
 class ExampleApp extends StatelessWidget {
-  const ExampleApp({Key? key}) : super(key: key);
+  const ExampleApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class ExampleApp extends StatelessWidget {
 
 @immutable
 class MainScreen extends StatelessWidget {
-  const MainScreen({Key? key}) : super(key: key);
+  const MainScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -63,9 +63,9 @@ class MainScreen extends StatelessWidget {
 @immutable
 class Example1 extends StatelessWidget {
   const Example1({
-    Key? key,
+    super.key,
     this.controller,
-  }) : super(key: key);
+  });
 
   final ScrollController? controller;
 
@@ -113,9 +113,9 @@ class Example1 extends StatelessWidget {
 @immutable
 class Example2 extends StatelessWidget {
   const Example2({
-    Key? key,
+    super.key,
     this.controller,
-  }) : super(key: key);
+  });
 
   final ScrollController? controller;
 
@@ -183,9 +183,9 @@ class Example2 extends StatelessWidget {
 @immutable
 class Example3 extends StatelessWidget {
   const Example3({
-    Key? key,
+    super.key,
     this.controller,
-  }) : super(key: key);
+  });
 
   final ScrollController? controller;
 
@@ -205,7 +205,7 @@ class Example3 extends StatelessWidget {
               stuckAmount = 1.0 - stuckAmount.clamp(0.0, 1.0);
               return Container(
                 height: 50.0,
-                color: Colors.grey.shade900.withOpacity(0.6 + stuckAmount * 0.4),
+                color: Colors.grey.shade900.withValues(alpha: 0.6 + stuckAmount * 0.4),
                 padding: const EdgeInsets.symmetric(horizontal: 16.0),
                 alignment: Alignment.centerLeft,
                 child: Text(
@@ -237,11 +237,11 @@ class Example3 extends StatelessWidget {
 @immutable
 class ScaffoldWrapper extends StatelessWidget {
   const ScaffoldWrapper({
-    Key? key,
+    super.key,
     required this.title,
     required this.child,
     this.wrap = true,
-  }) : super(key: key);
+  });
 
   final Widget child;
   final String title;
@@ -273,7 +273,7 @@ class ScaffoldWrapper extends StatelessWidget {
 
 @immutable
 class Example4 extends StatefulWidget {
-  const Example4({Key? key}) : super(key: key);
+  const Example4({super.key});
 
   @override
   State<Example4> createState() => _Example4State();
