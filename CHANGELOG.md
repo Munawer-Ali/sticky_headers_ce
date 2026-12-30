@@ -1,4 +1,8 @@
 # Changelog
+## 0.5.0
+
+* `StickyHeader.header` is optional, for items without a header (#8).
+
 ## 0.4.1
 
 * Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.

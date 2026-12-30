@@ -4,7 +4,7 @@
 
 A maintained fork of [sticky_headers](https://pub.dev/packages/sticky_headers) by Simon Lightfoot (Flutter Community). The last sticky_headers release is from May 2022. Same API.
 
-**Switching from sticky_headers:** change the dependency to `sticky_headers_ce: ^0.4.0` and imports to `package:sticky_headers_ce/sticky_headers.dart`. Nothing else changes.
+**Switching from sticky_headers:** change the dependency to `sticky_headers_ce: ^0.5.0` and imports to `package:sticky_headers_ce/sticky_headers.dart`. Nothing else changes.
 
 **What's fixed in this fork**
 - Headers no longer jump or end up in the wrong place after `jumpTo`, `animateTo` or a big fling (the position is now worked out when painting, after the list has placed its items)
@@ -25,7 +25,7 @@ inside any scrollable content, such as:  `ListView`, `GridView`, `CustomScrollVi
 Depend on it:
 ```yaml
 dependencies:
-  sticky_headers_ce: ^0.4.0
+  sticky_headers_ce: ^0.5.0
 ```
 
 Import it:
