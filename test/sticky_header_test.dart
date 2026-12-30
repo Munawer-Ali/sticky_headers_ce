@@ -100,4 +100,24 @@ void main() {
     expect(amounts, isNotEmpty);
     expect(amounts.any((a) => a.isNaN), isFalse);
   });
+
+  testWidgets('header is optional (#8)', (tester) async {
+    await tester.pumpWidget(Directionality(
+      textDirection: TextDirection.ltr,
+      child: ListView(
+        children: [
+          StickyHeader(
+            header: const SizedBox(height: 40, child: Text('Monday')),
+            content: const SizedBox(height: 100, child: Text('first')),
+          ),
+          StickyHeader(
+            content: const SizedBox(height: 100, child: Text('second')),
+          ),
+        ],
+      ),
+    ));
+    expect(tester.takeException(), isNull);
+    expect(tester.getTopLeft(find.text('second')).dy, 140);
+    expect(tester.getSize(find.byType(StickyHeader).last).height, 100);
+  });
 }

@@ -32,17 +32,20 @@ class StickyHeader extends MultiChildRenderObjectWidget {
   /// Constructs a new [StickyHeader] widget.
   StickyHeader({
     super.key,
-    required this.header,
+    this.header,
     required this.content,
     this.overlapHeaders = false,
     this.controller,
     this.callback,
   }) : super(
-          children: [content, header],
+          children: [content, header ?? const SizedBox.shrink()],
         );
 
   /// Header to be shown at the top of the parent [Scrollable] content.
-  final Widget header;
+  ///
+  /// When null, only [content] is shown, so items without a header can sit
+  /// in the same list as items with one.
+  final Widget? header;
 
   /// Content to be shown below the header.
   final Widget content;

@@ -12,6 +12,7 @@ A maintained fork of [sticky_headers](https://pub.dev/packages/sticky_headers) b
 - A header taller than its content is laid out correctly with `overlapHeaders: true`
 - An empty header no longer reports `NaN` to `StickyHeaderBuilder` / `callback`
 - No `window` singleton (works with multiple views and current Flutter); Dart 3
+- `header` is optional: leave it out for items that belong under the previous header (#8)
 
 Lets you place headers on scrollable content that will stick to the top of the container
 whilst the content is scrolled.
