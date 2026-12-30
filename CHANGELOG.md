@@ -1,4 +1,8 @@
 # Changelog
+## 0.5.1
+
+* Screenshot on pub.dev and in the README, topics for pub.dev search.
+
 ## 0.5.0
 
 * `StickyHeader.header` is optional, for items without a header (#8).

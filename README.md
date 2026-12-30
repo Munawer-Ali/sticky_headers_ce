@@ -4,7 +4,7 @@
 
 A maintained fork of [sticky_headers](https://pub.dev/packages/sticky_headers) by Simon Lightfoot (Flutter Community). The last sticky_headers release is from May 2022. Same API.
 
-**Switching from sticky_headers:** change the dependency to `sticky_headers_ce: ^0.5.0` and imports to `package:sticky_headers_ce/sticky_headers.dart`. Nothing else changes.
+**Switching from sticky_headers:** change the dependency to `sticky_headers_ce: ^0.5.1` and imports to `package:sticky_headers_ce/sticky_headers.dart`. Nothing else changes.
 
 **What's fixed in this fork**
 - Headers no longer jump or end up in the wrong place after `jumpTo`, `animateTo` or a big fling (the position is now worked out when painting, after the list has placed its items)
@@ -17,6 +17,8 @@ A maintained fork of [sticky_headers](https://pub.dev/packages/sticky_headers) b
 Lets you place headers on scrollable content that will stick to the top of the container
 whilst the content is scrolled.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/sticky_headers_ce/master/screenshots/sticky_headers.png" width="360" alt="StickyHeader keeping the day header on top while scrolling" />
+
 ## Usage
 You can place a `StickyHeader` or `StickyHeaderBuilder`
 inside any scrollable content, such as:  `ListView`, `GridView`, `CustomScrollView`,
@@ -25,7 +27,7 @@ inside any scrollable content, such as:  `ListView`, `GridView`, `CustomScrollVi
 Depend on it:
 ```yaml
 dependencies:
-  sticky_headers_ce: ^0.5.0
+  sticky_headers_ce: ^0.5.1
 ```
 
 Import it:
