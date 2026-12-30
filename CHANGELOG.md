@@ -1,4 +1,8 @@
 # Changelog
+## 0.4.1
+
+* Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
+
 ## 0.4.0
 First release as `sticky_headers_ce`, a maintained fork of `sticky_headers` 0.3.0+2.
   * Header position is computed during paint instead of layout, so headers no longer jump after `jumpTo`/`animateTo` (PR #72 by jaap aarts, fixes #67, #25).
